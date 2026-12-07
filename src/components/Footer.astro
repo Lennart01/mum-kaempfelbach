@@ -3,11 +3,14 @@ const today = new Date();
 ---
 
 <footer>
-  &copy; {today.getFullYear()} MUM Kämpfelbach.
-  <br />
-  <a href="/legal/legal-notice">Impressum</a> | <a href="/legal/privacy-policy"
-    >Datenschutzerklärung</a
-  >
+  <div class="inner">
+    <p class="name">Mensch &amp; Umwelt Kämpfelbach</p>
+    <ul>
+      <li><a href="/legal/legal-notice">Impressum</a></li>
+      <li><a href="/legal/privacy-policy">Datenschutzerklärung</a></li>
+    </ul>
+    <p class="copy">&copy; {today.getFullYear()} MUM Kämpfelbach</p>
+  </div>
 
   <!-- <div class="social-links">
 		<a href="https://m.webtoo.ls/@astro" target="_blank">
@@ -46,32 +49,49 @@ const today = new Date();
 </footer>
 <style>
   footer {
-    padding: 4em 1em 6em 1em;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    color: var(--text-muted);
-    text-align: center;
-    font-size: 0.9em;
+    background: var(--primary);
+    color: #e3efe5;
+    padding: 3.5rem 0 4rem;
+    font-size: 1rem;
+  }
+  .inner {
+    width: var(--wrap);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 2.5rem;
+  }
+  p {
+    margin: 0;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #fff;
+    margin-right: auto;
+  }
+  ul {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
   footer a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: var(--transition);
+    color: #fff;
   }
   footer a:hover {
-    color: var(--primary);
+    color: #cfe7d1;
   }
-  .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 1em;
-    margin-top: 1em;
+  footer :focus-visible {
+    outline-color: #fff;
   }
-  .social-links a {
-    text-decoration: none;
-    color: var(--text-muted);
-  }
-  .social-links a:hover {
-    color: var(--primary);
+  .copy {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+    color: #b9d2bf;
   }
 </style>

@@ -2,7 +2,7 @@
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, hasRealImage } from "../consts";
 import { getCollection } from "astro:content";
 import FormattedDate from "../components/FormattedDate.astro";
 import "../styles/landing_page.css";
@@ -14,94 +14,87 @@ const posts = (await getCollection("blog"))
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
     <style>
-      .hero-section {
-        text-align: center;
-        margin-bottom: 4rem;
-        padding: 4rem 2rem;
-        background: var(--surface);
-        border-radius: 24px;
-        box-shadow: var(--box-shadow);
-        border: 1px solid var(--border);
+      .hero {
+        background: var(--primary);
+        color: #fff;
+        padding: clamp(4rem, 10vw, 8rem) 0 clamp(4rem, 9vw, 7rem);
       }
-      .hero-section h1 {
-        font-size: 3.5rem;
-        margin-bottom: 1rem;
-        color: var(--primary);
-        letter-spacing: -0.03em;
-      }
-      .hero-section p {
-        font-size: 1.25rem;
-        max-width: 600px;
+      .hero .inner {
+        width: var(--wrap);
         margin: 0 auto;
       }
+      .hero h1 {
+        color: #fff;
+        font-size: clamp(3.25rem, 9vw, 7rem);
+        max-width: 12ch;
+        margin-bottom: 0.3em;
+      }
+      .hero p {
+        font-size: clamp(1.2rem, 2vw, 1.5rem);
+        line-height: 1.5;
+        max-width: 38ch;
+        color: #e3efe5;
+        margin-bottom: 2rem;
+      }
+      .latest h2 {
+        margin-bottom: 2.25rem;
+      }
+      .latest .all {
+        display: inline-block;
+        margin-top: 3rem;
+        font-weight: 700;
+      }
       .join-section {
-        margin-top: 5rem;
-        text-align: center;
-        padding: 4rem 2rem;
-        background: var(--primary);
-        color: white;
-        border-radius: 24px;
-        box-shadow: 0 20px 25px -5px rgba(21, 128, 61, 0.3);
+        background: var(--tint);
+        padding: clamp(3.5rem, 8vw, 6rem) 0;
+      }
+      .join-section .inner {
+        width: var(--wrap);
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
       }
       .join-section h3 {
-        color: white;
-        margin-bottom: 1rem;
-        font-size: 2rem;
+        margin-bottom: 0.4rem;
       }
       .join-section p {
-        color: rgba(255, 255, 255, 0.9);
-        font-size: 1.1rem;
-      }
-      .join-btn {
-        background: white;
-        color: var(--primary);
-        padding: 1rem 2rem;
-        border-radius: 999px;
-        font-weight: 700;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-top: 1.5rem;
-        transition: var(--transition);
-        text-decoration: none;
-      }
-      .join-btn:hover {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
-        color: var(--primary-hover);
-        text-decoration: none;
-      }
-
-      @media (max-width: 720px) {
-        .hero-section h1 { font-size: 2.5rem; }
-        .hero-section { padding: 3rem 1.5rem; }
+        margin: 0;
+        max-width: 46ch;
       }
     </style>
   </head>
   <body>
     <Header />
-    <main>
-      <section class="hero-section">
+    <section class="hero">
+      <div class="inner">
         <h1>Herzlich willkommen!</h1>
         <p>Wir engagieren uns für eine umweltschonende und zukunftsorientierte Entwicklung in Bilfingen und Ersingen.</p>
-      </section>
-
-      <h3 style="margin-bottom: 2rem;">Aktuelle Beiträge</h3>
+        <a class="button on-dark" href="/about">Über uns</a>
+      </div>
+    </section>
+    <main class="latest">
+      <h2>Aktuelle Beiträge</h2>
       <ul class="post-list">
         {
           posts.map((post) => (
-            <li>
-              <a href={`/blog/${post.slug}/`}>
-                <img
-                  width={720}
-                  height={360}
-                  src={post.data.heroImage}
-                  alt=""
-                />
+            <li class:list={{ plain: !hasRealImage(post.data.heroImage) }}>
+              <a href={`/blog/${post.id}/`}>
+                {hasRealImage(post.data.heroImage) && (
+                  <img
+                    width={720}
+                    height={480}
+                    src={post.data.heroImage}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
                 <h4 class="title">{post.data.title}</h4>
                 <p class="date"><FormattedDate date={post.data.pubDate} /></p>
               </a>
@@ -109,15 +102,17 @@ const posts = (await getCollection("blog"))
           ))
         }
       </ul>
-
-      <section class="join-section">
-        <h3>Haben wir dein Interesse geweckt?</h3>
-        <p>Dann mach gerne mit und unterstütze unsere Arbeit für die Gemeinde Kämpfelbach.</p>
-        <a class="join-btn" href="/pdf/Beitrittserklaerung_MuM_Kaempfelbach.pdf">
-          📄 Beitrittserklärung
-        </a>
-      </section>
+      <a class="all" href="/blog">Alle Artikel</a>
     </main>
+    <section class="join-section">
+      <div class="inner">
+        <div>
+          <h3>Haben wir dein Interesse geweckt?</h3>
+          <p>Dann mach gerne mit und unterstütze unsere Arbeit für die Gemeinde Kämpfelbach.</p>
+        </div>
+        <a class="button" href="/pdf/Beitrittserklaerung_MuM_Kaempfelbach.pdf">Beitrittserklärung (PDF)</a>
+      </div>
+    </section>
     <Footer />
   </body>
 </html>

@@ -4,111 +4,103 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FormattedDate from "../components/FormattedDate.astro";
+import { hasRealImage } from "../consts";
 
-type Props = CollectionEntry<"blog">["data"];
+type Props = CollectionEntry<"blog">["data"] & { showDate?: boolean; wide?: boolean; centered?: boolean };
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, showDate = true, wide = false, centered = true } = Astro.props;
 ---
 
-<html lang="en">
+<html lang="de">
 	<head>
 		<BaseHead title={title} description={description} />
 		<style>
-			.hero-image {
-				width: 100%;
-				max-width: 1020px;
-				margin: 0 auto 3rem;
+			.article-head {
+				background: var(--tint);
+				padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4rem);
 			}
-			.hero-image img {
-				display: block;
+			.article-head .inner {
+				width: var(--wrap);
 				margin: 0 auto;
-				border-radius: 20px;
-				box-shadow: var(--box-shadow);
-				height: auto;
-				width: 100%;
 			}
-			.prose {
-				width: 800px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 2.5rem;
-				color: var(--foreground);
-				background: var(--surface);
-				border-radius: 24px;
-				box-shadow: var(--box-shadow);
-				border: 1px solid var(--border);
+			.article-head h1 {
+				max-width: 20ch;
+				margin: 0;
 			}
-			.title {
-				margin-bottom: 2rem;
-				padding: 1em 0;
+			.article-head.centered {
 				text-align: center;
-				line-height: 1.2;
-				position: relative;
 			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-				font-weight: 800;
-				font-size: 3rem;
-				letter-spacing: -0.02em;
-				color: var(--primary);
+			.article-head.centered h1 {
+				margin-inline: auto;
 			}
 			.date {
-				margin-bottom: 1em;
+				margin: 1.25rem 0 0;
 				color: var(--text-muted);
-				font-weight: 500;
-				text-transform: uppercase;
-				letter-spacing: 0.1em;
-				font-size: 0.9em;
+				font-size: 1rem;
+				font-variant-numeric: tabular-nums;
 			}
 			.last-updated-on {
-				font-style: italic;
-				margin-top: 0.5rem;
-				font-size: 0.85em;
+				margin-top: 0.25rem;
 			}
-
-			@media (max-width: 720px) {
-				.prose { padding: 1.5rem; }
-				.title h1 { font-size: 2.25rem; }
+			.hero-image {
+				margin: 0 0 3.5rem;
+			}
+			.hero-image img {
+				width: 100%;
+				max-width: 900px;
+				border-radius: 4px;
+			}
+			.prose {
+				margin-inline: auto;
+			}
+			.hero-image img {
+				margin-inline: auto;
+			}
+			.prose.wide {
+				width: 100%;
+			}
+			article main {
+				padding-top: 3.5rem;
 			}
 		</style>
 	</head>
 
 	<body>
 		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
+		<article>
+			<div class:list={["article-head", { centered }]}>
+				<div class="inner">
+					<h1>{title}</h1>
 					{
-						heroImage && (
-							<img
-								width={1020}
-								height={510}
-								src={heroImage}
-								alt=""
-							/>
+						showDate && (
+							<p class="date">
+								<FormattedDate date={pubDate} />
+								{
+									updatedDate && (
+										<span class="last-updated-on">
+											<br />Zuletzt aktualisiert am{" "}
+											<FormattedDate date={updatedDate} />
+										</span>
+									)
+								}
+							</p>
 						)
 					}
 				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on{" "}
-										<FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
+			</div>
+			<main>
+				{
+					hasRealImage(heroImage) && (
+						<div class="hero-image">
+							<img width={1020} height={510} src={heroImage} alt="" />
 						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
+					)
+				}
+				<div class:list={["prose", { wide }]}>
 					<slot />
 				</div>
-			</article>
-		</main>
+			</main>
+		</article>
 		<Footer />
 	</body>
 </html>

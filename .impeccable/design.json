@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: MUM Kämpfelbach",
+  "extensions": {
+    "colorMeta": {
+      "forest": { "role": "primary", "displayName": "Forest Green", "canonical": "#0b4f33", "tonalRamp": ["#021a10", "#073823", "#0b4f33", "#26752f", "#5a9a5f", "#8fbb92", "#cfe7d1", "#eef5ee"] },
+      "clover": { "role": "secondary", "displayName": "Clover Green", "canonical": "#26752f", "tonalRamp": ["#0c2a10", "#154a1c", "#1d5e26", "#26752f", "#4f9358", "#85b88b", "#bddbc0", "#e8f3e9"] },
+      "mint-tint": { "role": "neutral", "displayName": "Mint Tint", "canonical": "#eef5ee", "tonalRamp": ["#2c3a30", "#4a5d51", "#7c8f82", "#a9b9ad", "#d5e0d6", "#e3efe5", "#eef5ee", "#f8fbf8"] },
+      "ink-green": { "role": "neutral", "displayName": "Ink Green", "canonical": "#13231a", "tonalRamp": ["#050b07", "#0b140e", "#13231a", "#2a3d31", "#4a5d51", "#7c8f82", "#b9d2bf", "#e3efe5"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles and hero headline, italic 800." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles (h2), italic 700." },
+      "title": { "displayName": "Title", "purpose": "Card titles and sub-sections, italic 700." },
+      "body": { "displayName": "Body", "purpose": "Running text, 68ch measure." },
+      "label": { "displayName": "Label", "purpose": "Buttons and nav." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Easing for all hover/color transitions." },
+      { "name": "transition", "value": "0.25s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default color/background transition." }
+    ],
+    "breakpoints": [
+      { "name": "nav-wrap", "value": "640px" },
+      { "name": "mobile", "value": "720px" },
+      { "name": "cards-1col", "value": "600px" },
+      { "name": "cards-2col", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill call to action, e.g. Mitglied werden.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Mitglied werden</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;padding:0.8rem 1.75rem;background:#0b4f33;color:#fff;border-radius:999px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;transition:background 0.25s cubic-bezier(0.16,1,0.3,1)} .ds-btn:hover{background:#073823} .ds-btn:focus-visible{outline:3px solid #26752f;outline-offset:3px}"
+    },
+    {
+      "name": "On-dark Button",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "White pill used on the forest hero.",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-btn-dark\" href=\"#\">Über uns</a></div>",
+      "css": ".ds-dark{background:#0b4f33;padding:1.5rem} .ds-btn-dark{display:inline-flex;padding:0.8rem 1.75rem;background:#fff;color:#0b4f33;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;transition:background 0.25s} .ds-btn-dark:hover{background:#eef5ee;color:#073823} .ds-btn-dark:focus-visible{outline:3px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "brand-mark",
+      "description": "Sticky header with brand square, links, join button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">MuM</a><div class=\"ds-links\"><a class=\"ds-active\" href=\"#\">Home</a><a href=\"#\">Artikel</a><a href=\"#\">Über uns</a></div><a class=\"ds-join\" href=\"#\">Mitglied werden</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:stretch;min-height:5rem;background:#fff;border-bottom:1px solid #d5e0d6;font-family:'Source Sans 3',system-ui,sans-serif} .ds-brand{display:flex;align-items:center;justify-content:center;width:5rem;background:#0b4f33;color:#fff;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:800;font-size:1.9rem;text-decoration:none} .ds-links{display:flex;align-items:center;gap:2.25rem;padding:0 2.5rem} .ds-links a{color:#13231a;font-weight:600;text-decoration:none} .ds-links a:hover{color:#26752f} .ds-links a.ds-active{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:0.4em;text-decoration-color:#26752f} .ds-join{align-self:center;margin:0 1.5rem 0 auto;padding:0.8rem 1.75rem;background:#0b4f33;color:#fff;border-radius:999px;font-weight:700;text-decoration:none} .ds-join:hover{background:#073823}"
+    },
+    {
+      "name": "Post Card",
+      "kind": "card",
+      "refersTo": "post-card-plain",
+      "description": "Text-only article teaser on mint.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h4 class=\"ds-title\">Haushaltsrede 2024</h4><p class=\"ds-date\">12. Dezember 2024</p></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;background:#eef5ee;border-radius:4px;padding:1.75rem 1.5rem;color:#13231a;text-decoration:none} .ds-title{margin:0 0 0.5rem;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:700;font-size:1.75rem;line-height:1.12;color:#0b4f33} .ds-card:hover .ds-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.18em} .ds-date{margin:0;padding-top:0.75rem;color:#4a5d51;font-size:0.95rem}"
+    },
+    {
+      "name": "Headline",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Italic condensed heading with body text.",
+      "html": "<div class=\"ds-h\"><h2>Aktuelle Beiträge</h2><p>Wir engagieren uns für eine umweltschonende Entwicklung in Bilfingen und Ersingen.</p></div>",
+      "css": ".ds-h h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:700;font-size:3rem;line-height:1.08;color:#0b4f33;margin:0 0 0.5em} .ds-h p{font-family:'Source Sans 3',system-ui,sans-serif;font-size:1.125rem;line-height:1.65;color:#13231a;max-width:68ch;margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Green Council Ledger",
+    "overview": "A local council list publishing its work in public. The site reads like a well-kept ledger: one deep forest green, white paper, mint for quiet grouping, and condensed italic headlines that give a plain document a voice. Nothing decorates; the content (motions, speeches, candidates) is the surface.\n\nDensity is calm and generous: wide section padding, a 68ch reading measure, one accent. Depth is absent; structure comes from full-bleed color bands and hairlines.",
+    "keyCharacteristics": [
+      "One saturated green carries identity; everything else is white, mint, or green-tinted ink.",
+      "Italic condensed display headlines over upright humanist body text.",
+      "Flat: no shadows, no gradients, no cards-with-borders.",
+      "Pill buttons are the only rounded-full element; images and cards use a small 4px radius.",
+      "Full-bleed bands alternate with a centered 1120px column."
+    ],
+    "rules": [
+      { "name": "The One Green Rule", "body": "Green is the only hue. Do not add a second accent color; hierarchy comes from value (forest, clover, mint, white) and size.", "section": "colors" },
+      { "name": "The Tinted Neutral Rule", "body": "Neutrals carry a green cast. No #000, no neutral grey.", "section": "colors" },
+      { "name": "The Italic Headline Rule", "body": "Every heading is italic Barlow Condensed in Forest Green and wraps balanced. Body text is never italic or condensed.", "section": "typography" },
+      { "name": "The Flat Rule", "body": "Surfaces never lift. State is shown by color, underline thickness, or outline, not by shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Forest Green (#0b4f33) as the only brand color and Clover (#26752f) for interaction accents.",
+      "Do set all headings in italic Barlow Condensed, Forest Green.",
+      "Do cap reading text at 68ch and use 1.65 line height.",
+      "Do keep depth flat; separate with full-bleed bands and hairlines.",
+      "Do keep the 3px Clover focus outline (WCAG 2.2 AA is a stated requirement).",
+      "Do respect prefers-reduced-motion (already global)."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, or glass effects.",
+      "Don't introduce a second hue or pure black/grey.",
+      "Don't use rounded corners other than 4px and pill.",
+      "Don't set body copy in the condensed display face.",
+      "Don't use stock imagery or invented statistics; only real people and documents appear."
+    ]
+  }
+}

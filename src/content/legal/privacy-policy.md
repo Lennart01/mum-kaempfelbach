@@ -4,16 +4,16 @@ description: 'Privacy Policy'
 pubDate: 'Apr 22 2024'
 ---
 ### I. Informationen über uns als Verantwortliche
-```
-Verantwortlicher Anbieter dieses Internetauftritts
-im datenschutzrechtlichen Sinne ist:
-1 . Vorsitzender Christoph Krauch
-Hans-Thoma-Str. 10
-75236 Kämpfelbach
-Deutschland
-c.krauch@mum-kaempfelbach.de
+
+Verantwortlicher Anbieter dieses Internetauftritts  
+im datenschutzrechtlichen Sinne ist:  
+1 . Vorsitzender Christoph Krauch  
+Hans-Thoma-Str. 10  
+75236 Kämpfelbach  
+Deutschland  
+c.krauch@mum-kaempfelbach.de  
 Telefon +49 (0) 7232 - 319899
-```
+
 ---
 
 Personenbezogene Daten (nachfolgend zumeist nur „Daten“ genannt) werden von uns nur im Rahmen der Erforderlichkeit sowie zum Zwecke der Bereitstellung eines funktionsfähigen und nutzerfreundlichen Internetauftritts, inklusive seiner Inhalte und der dort angebotenen Leistungen, verarbeitet.
@@ -36,19 +36,14 @@ III. Informationen zur Datenverarbeitung
 ### I. Informationen über uns als Verantwortliche 
 
 Verantwortlicher Anbieter dieses Internetauftritts im datenschutzrechtlichen Sinne ist:
-```
-1. Vorsitzender Christoph Krauch
 
-Hans-Thoma-Str. 10
-
-75236 Kämpfelbach
-
-Deutschland
-
-c.krauch@mum-kaempfelbach.de
-
+1\. Vorsitzender Christoph Krauch  
+Hans-Thoma-Str. 10  
+75236 Kämpfelbach  
+Deutschland  
+c.krauch@mum-kaempfelbach.de  
 Telefon +49 (0) 72 32 - 31 98 99
-```
+
 
 ---
  

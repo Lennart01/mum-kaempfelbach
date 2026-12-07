@@ -1,89 +1,69 @@
 ul.post-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    list-style-type: none;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem 2rem;
+    align-items: start;
+    list-style: none;
     margin: 0;
     padding: 0;
 }
 
-ul.post-list li * {
+ul.post-list li a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--foreground);
     text-decoration: none;
-    transition: var(--transition);
-}
-
-ul.post-list li:first-child {
-    grid-column: 1 / -1;
-    text-align: center;
-    margin-bottom: 1rem;
-}
-
-ul.post-list li:first-child img {
-    width: 100%;
-    max-height: 480px;
-}
-
-ul.post-list li:first-child .title {
-    font-size: 2.5rem;
-    margin-top: 1.5rem;
 }
 
 ul.post-list li img {
     width: 100%;
-    margin-bottom: 1rem;
-    border-radius: 12px;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
-    transition: var(--transition);
-    box-shadow: var(--box-shadow);
+    border-radius: 4px;
+    margin-bottom: 1.1rem;
 }
 
-ul.post-list li a {
-    display: block;
-    border-radius: 16px;
-    padding: 1rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    transition: var(--transition);
-}
-
-ul.post-list li a:hover {
-    background: var(--background);
-    border-color: var(--primary);
-    transform: translateY(-4px);
-    box-shadow: var(--box-shadow-hover);
+ul.post-list li.plain a {
+    background: var(--tint);
+    border-radius: 4px;
+    padding: 1.75rem 1.5rem;
 }
 
 .title {
-    margin: 0 0 0.5rem 0;
-    color: var(--foreground);
-    line-height: 1.2;
-}
-
-.date {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.12;
+    color: var(--primary);
+    text-wrap: balance;
 }
 
 ul.post-list li a:hover .title {
-    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
 }
 
-ul.post-list li a:hover img {
-    transform: scale(1.02);
+.date {
+    margin: auto 0 0;
+    padding-top: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
+    ul.post-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
     ul.post-list {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    ul.post-list li:first-child {
-        margin-bottom: 0;
-    }
-
-    ul.post-list li:first-child .title {
-        font-size: 1.75rem;
+        gap: 2.25rem;
     }
 }

@@ -4,13 +4,16 @@ import { SITE_TITLE } from "../consts";
 ---
 
 <header>
-  <nav>
-    <h2><a href="/">{SITE_TITLE}</a></h2>
+  <nav aria-label="Hauptnavigation">
+    <a class="brand" href="/" aria-label={`${SITE_TITLE}, Startseite`}>
+      <span aria-hidden="true">MuM</span>
+    </a>
     <div class="internal-links">
       <HeaderLink href="/">Home</HeaderLink>
       <HeaderLink href="/blog">Artikel</HeaderLink>
       <HeaderLink href="/about">Über uns</HeaderLink>
     </div>
+    <a class="button join" href="/pdf/Beitrittserklaerung_MuM_Kaempfelbach.pdf">Mitglied werden</a>
     <!-- <div class="social-links">
       <a href="https://m.webtoo.ls/@astro" target="_blank">
         <span class="sr-only">Follow Astro on Mastodon</span>
@@ -44,86 +47,77 @@ import { SITE_TITLE } from "../consts";
 </header>
 <style>
   header {
-    margin: 0;
-    padding: 1em;
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 1000;
   }
-  h2 {
-    margin: 0;
-    font-size: 1.25em;
-    font-weight: 700;
-  }
-
-  h2 a,
-  h2 a.active {
-    text-decoration: none;
-    color: var(--foreground);
-    transition: var(--transition);
-  }
-  
-  h2 a:hover {
-    color: var(--primary);
-  }
-
   nav {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
+    align-items: stretch;
+    min-height: 5rem;
   }
-  nav a {
-    padding: 0.5em 1em;
-    color: var(--text-muted);
-    border-bottom: 2px solid transparent;
-    text-decoration: none;
-    white-space: nowrap; /* Prevent text from wrapping */
-    font-weight: 500;
-    transition: var(--transition);
-    border-radius: 8px;
-  }
-  nav a:hover {
-    color: var(--primary);
-    background: var(--gray-light);
-  }
-  nav a.active {
-    color: var(--primary);
-  }
-  .social-links,
-  .social-links a {
+  .brand {
     display: flex;
-    justify-content: space-around;
-    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    flex: none;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    font-size: 1.9rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: background var(--transition);
+  }
+  .brand:hover {
+    background: var(--primary-hover);
+    color: #fff;
+    text-decoration: none;
   }
   .internal-links {
-    display: flex; /* Use flexbox to layout the links */
-    justify-content: space-around; /* Space out the links evenly */
-    gap: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    padding: 0 2.5rem;
   }
-  @media (max-width: 720px) {
-    header {
-      padding: 0.75em 1em;
-    }
+  .internal-links :global(a) {
+    color: var(--foreground);
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 0.25rem 0;
+  }
+  .internal-links :global(a:hover) {
+    color: var(--klee);
+  }
+  .join {
+    align-self: center;
+    margin: 0 1.5rem 0 auto;
+  }
+  @media (max-width: 640px) {
     nav {
-      flex-direction: column;
-      gap: 0.75rem;
-      padding: 0;
+      flex-wrap: wrap;
+      min-height: 0;
+    }
+    .brand {
+      width: 4rem;
+      height: 4rem;
+      font-size: 1.5rem;
+    }
+    .join {
+      margin-right: 1rem;
     }
     .internal-links {
-      flex-wrap: wrap;
+      order: 3;
+      width: 100%;
       justify-content: center;
-      gap: 0.25rem;
-    }
-    nav a {
-      padding: 0.5em 0.75em; /* Improve touch targets on mobile */
-      font-size: 0.95em;
+      gap: 1.75rem;
+      padding: 0.6rem 1rem;
+      border-top: 1px solid var(--border);
     }
   }
 </style>

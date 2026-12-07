@@ -2,7 +2,7 @@
 import BaseHead from "../../components/BaseHead.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
+import { SITE_TITLE, SITE_DESCRIPTION, hasRealImage } from "../../consts";
 import { getCollection } from "astro:content";
 import FormattedDate from "../../components/FormattedDate.astro";
 import "../../styles/landing_page.css";
@@ -13,23 +13,18 @@ const posts = (await getCollection("blog")).sort(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <BaseHead title={`Artikel | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
     <style>
       .blog-header {
         margin-bottom: 3rem;
-        text-align: center;
-      }
-      .blog-header h1 {
-        font-size: 3rem;
-        color: var(--primary);
-        letter-spacing: -0.03em;
-        margin-bottom: 0.5rem;
       }
       .blog-header p {
         color: var(--text-muted);
         font-size: 1.25rem;
+        max-width: 46ch;
+        margin: 0;
       }
     </style>
   </head>
@@ -44,14 +39,17 @@ const posts = (await getCollection("blog")).sort(
         <ul class="post-list">
           {
             posts.map((post) => (
-              <li>
-                <a href={`/blog/${post.slug}/`}>
-                  <img
-                    width={720}
-                    height={360}
-                    src={post.data.heroImage}
-                    alt=""
-                  />
+              <li class:list={{ plain: !hasRealImage(post.data.heroImage) }}>
+                <a href={`/blog/${post.id}/`}>
+                  {hasRealImage(post.data.heroImage) && (
+                    <img
+                      width={720}
+                      height={480}
+                      src={post.data.heroImage}
+                      alt=""
+                      loading="lazy"
+                    />
+                  )}
                   <h4 class="title">{post.data.title}</h4>
                   <p class="date">
                     <FormattedDate date={post.data.pubDate} />
